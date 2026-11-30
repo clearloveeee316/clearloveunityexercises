@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 6156415417932644713}
   - component: {fileID: 1353749849383057447}
   - component: {fileID: -6012245913623282689}
+  - component: {fileID: -4448860100032134109}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Untagged
@@ -170,3 +171,16 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &-4448860100032134109
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1611695198119726877}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 289268f74514a98419c7ed6028332c00, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  hp: 30

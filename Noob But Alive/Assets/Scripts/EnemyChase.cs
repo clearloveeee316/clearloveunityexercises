@@ -2,15 +2,16 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
-
 public class EnemyChase : MonoBehaviour
 {
     public Transform target;
     private NavMeshAgent agent;
+    private EnemyHealth health;
 
     void Start()
     {
         agent = GetComponent<NavMeshAgent>();
+        health = GetComponent<EnemyHealth>();
     }
 
     void Update()
@@ -18,17 +19,11 @@ public class EnemyChase : MonoBehaviour
         agent.SetDestination(target.position);
     }
 
-    void Die()
-    {
-        GameStats.Instance.AddKill();
-        Destroy(gameObject);
-    }
-
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
         {
-            Die();
+            health.Die();
             other.GetComponent<PlayerHealth>().TakeDamage(10);
         }
     }

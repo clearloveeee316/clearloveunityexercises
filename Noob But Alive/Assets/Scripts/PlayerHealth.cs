@@ -20,10 +20,10 @@ public class PlayerHealth : MonoBehaviour
         if (hp < 0)
             hp = 0;
         OnHealthChanged?.Invoke(hp, maxHp);
-        Debug.Log($"当前血量：{hp}"); 
+         
         if (hp <= 0)
         {
-            Debug.Log("你死了");
+            
             Time.timeScale = 0f;
             OnPlayerDied?.Invoke();
         }
