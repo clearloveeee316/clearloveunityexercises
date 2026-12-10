@@ -4,7 +4,8 @@ using UnityEngine;
 
 public class EnemyHealth : MonoBehaviour
 {
-    public int hp = 30;
+    public int hp = 20;   // 模板值，实际血量由 WaveSpawner.SetMaxHealth 覆盖
+
     private bool isDead;          // 死亡标记：Die 只生效一次
 
     public void TakeDamage(int damage)
@@ -23,12 +24,16 @@ public class EnemyHealth : MonoBehaviour
 
     public void Die()
     {
-        if (isDead)               // 门卫：已经死过就直接走人
-            return;
+        if (isDead) return;
+        isDead = true;
 
-        isDead = true;            // 立刻置位，不能等 Destroy 生效
-
-        GameStats.Instance.AddKill();
+        GameStats.Instance.AddKill();          // 战绩：击杀数 +1
+        GameStats.Instance.NotifyEnemyDied();  // 资源：场上少了一只
         Destroy(gameObject);
     }
+    public void SetMaxHealth(int value)
+    {
+        hp = value;
+    }
+
 }

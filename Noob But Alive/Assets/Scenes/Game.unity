@@ -1089,29 +1089,14 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1556216280}
-  - component: {fileID: 1556216279}
+  - component: {fileID: 1556216281}
   m_Layer: 0
-  m_Name: EnemySpawner
+  m_Name: WaveSpawner
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1556216279
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1556216278}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d3c051e11a696fe40af871eeb36c6cdd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  enemyPrefab: {fileID: 1611695198119726877, guid: c75fc291c0db9c94eb9299f597a61527,
-    type: 3}
-  player: {fileID: 2066141279}
 --- !u!4 &1556216280
 Transform:
   m_ObjectHideFlags: 0
@@ -1127,6 +1112,25 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1556216281
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1556216278}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 137ca9339dc5e2e4eb58b4d065e9d79f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  enemyPrefab: {fileID: 1611695198119726877, guid: c75fc291c0db9c94eb9299f597a61527,
+    type: 3}
+  player: {fileID: 2066141279}
+  maxAlive: 15
+  spawnInterval: 2
+  minInterval: 0.5
+  accelerate: 0.02
 --- !u!1 &1628741812
 GameObject:
   m_ObjectHideFlags: 0

@@ -7,6 +7,12 @@ public class GameStats : MonoBehaviour
     public static GameStats Instance;
     public int kills;
 
+    public delegate void KillsChangedHandler(int currentKills);
+    public event KillsChangedHandler OnKillsChanged;
+
+    public delegate void EnemyDiedHandler();
+    public event EnemyDiedHandler OnEnemyDied;
+
     void Awake()
     {
         if (Instance != null)
@@ -20,5 +26,12 @@ public class GameStats : MonoBehaviour
     public void AddKill()
     {
         kills++;
+        OnKillsChanged?.Invoke(kills);
+    }
+
+    public void NotifyEnemyDied()
+    {
+        OnEnemyDied?.Invoke();
     }
 }
+
