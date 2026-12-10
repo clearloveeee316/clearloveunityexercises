@@ -93,3 +93,7 @@ crashlytics-build.properties
 # for console projects these ARE source files, so un-ignore them there:
 !ConsoleExercises/**/*.csproj
 !ConsoleExercises/**/*.sln
+
+# --- Added 2026-12-10: UOS auto-generated encryption folder (contains hardcoded key), never commit ---
+[Uu]OSLauncherEncrypt/
+[Uu]OSLauncherEncrypt.meta
