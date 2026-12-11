@@ -28,6 +28,13 @@ public class WaveSpawner : MonoBehaviour
     private bool waitingNextWave;
     private float waveTimer;
 
+    // ---- 事件：先委托，再事件 ----
+    public delegate void WaveChangedHandler(int wave);
+    public event WaveChangedHandler OnWaveChanged;
+
+    // ---- 对外只读 ----
+    public int CurrentWave => currentWave;
+
     void Start()
     {
         if (enemyPrefab == null || player == null)
@@ -125,8 +132,11 @@ public class WaveSpawner : MonoBehaviour
         spawnInterval = baseInterval;
         waveTarget = baseCount + (currentWave - 1) * countPerWave;
         waitingNextWave = false;
+
         Debug.Log($"[第 {currentWave} 波] 目标 {waveTarget} 只，血量 {baseHp + (currentWave - 1) * hpPerWave}");
+        OnWaveChanged?.Invoke(currentWave);   // ?. 守卫，没人订阅不炸
     }
+
 
     void OnDestroy()
     {
